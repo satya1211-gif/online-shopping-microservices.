@@ -16,9 +16,9 @@ An Online Shopping backend built using **Java 21**, **Spring Boot**, and **MySQL
 | `product-service` | `8081` | `productdb` | Completed & Verified |
 | `user-service` | `8082` | `userdb` | Completed & Verified |
 | `payment-service` | `8084` | `paymentdb` | Completed & Verified |
-| `order-service` | `8083` | `orderdb` | In Progress |
-| Eureka Server *(planned)* | `8761` | — | Planned |
-| API Gateway *(planned)* | `8080` | — | Planned |
+| `order-service` | `8083` | `orderdb` | Completed & Verified |
+| Eureka Server *(planned)* | `8761` | — | In Progress |
+| API Gateway *(planned)* | `8080` | — | In Progress |
 
 ## Project Structure
 
