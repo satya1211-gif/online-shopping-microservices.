@@ -1,69 +1,40 @@
 # Online Shopping Application — Spring Boot Microservices
 
-An Online Shopping backend built using **Java 21**, **Spring Boot**, and **MySQL**, structured as a multi-service monorepo.
+An Online Shopping backend built with **Java 21**, **Spring Boot 4.2.1**, **Spring Cloud 2026.0.1**, **Spring Data JPA**, and **MySQL**, featuring service discovery via **Netflix Eureka** and centralized routing via **Spring Cloud Gateway (Server WebMVC)**.
+
+## Architecture & Services
+
+| Service | Folder | Port | Database | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **Eureka Server** | `eureka-server` | `8761` | — | Service discovery registry |
+| **API Gateway** | `api-gateway` | `8080` | — | Single entry point routing requests via Eureka |
+| **Product Service** | `product-service` | `8081` | `productdb` | Manages products, prices, and inventory |
+| **User Service** | `user-service` | `8082` | `userdb` | Manages customer accounts |
+| **Order Service** | `order-service` | `8083` | `orderdb` | Manages customer orders |
+| **Payment Service** | `payment-service` | `8084` | `paymentdb` | Manages order payments and transactions |
 
 ## Tech Stack
+
 - **Language:** Java 21
-- **Framework:** Spring Boot 4.2.1, Spring Data JPA, Spring Web
-- **Database:** MySQL
-- **Build Tool:** Apache Maven
-- **Tools:** VS Code, Postman, MySQL Workbench
-
-## Services Overview
-
-| Service | Port | Database | Status |
-| :--- | :---: | :--- | :--- |
-| `product-service` | `8081` | `productdb` | Completed & Verified |
-| `user-service` | `8082` | `userdb` | Completed & Verified |
-| `payment-service` | `8084` | `paymentdb` | Completed & Verified |
-| `order-service` | `8083` | `orderdb` | Completed & Verified |
-| Eureka Server *(planned)* | `8761` | — | In Progress |
-| API Gateway *(planned)* | `8080` | — | In Progress |
-
-## Project Structure
-
-```text
-online-shopping-microservices/
-├── product-service/     # Product catalog management (port 8081)
-├── user-service/        # User management (port 8082)
-├── order-service/       # Order processing (port 8083)
-├── payment-service/     # Payment handling (port 8084)
-└── .gitignore
-```
+- **Framework:** Spring Boot `4.2.1`, Spring Cloud `2026.0.1`
+- **Service Discovery:** Spring Cloud Netflix Eureka (Server & Client)
+- **API Gateway:** Spring Cloud Gateway (`spring-cloud-starter-gateway-server-webmvc`)
+- **Database:** MySQL (database-per-service architecture)
+- **ORM & Validation:** Spring Data JPA, Hibernate, Jakarta Validation
+- **Build & Testing:** Maven, Postman, MySQL Workbench
 
 ## Prerequisites
-- **Java 21** (`JAVA_HOME` configured)
-- **Maven**
-- **MySQL** running locally on port `3306`
 
-## Database Setup
-Start MySQL and create the databases before running the services:
+- Java 21+
+- Maven 3.9+
+- MySQL Server running locally on port `3306` with databases:
+  `productdb`, `userdb`, `orderdb`, `paymentdb`
 
-```sql
-CREATE DATABASE IF NOT EXISTS productdb;
-CREATE DATABASE IF NOT EXISTS userdb;
-CREATE DATABASE IF NOT EXISTS orderdb;
-CREATE DATABASE IF NOT EXISTS paymentdb;
-```
+## How to Run
 
-*(Default local configuration uses username `root` with a blank password.)*
+Start the services in separate terminal tabs in this order:
 
-## How to Run a Service
-Navigate into any completed service directory and run it with Maven:
-
-```bash
-# Product Service
-cd product-service
-mvn spring-boot:run
-
-# User Service
-cd ../user-service
-mvn spring-boot:run
-
-# Payment Service
-cd ../payment-service
-mvn spring-boot:run
-```
-
-## Testing
-API endpoints are tested using **Postman** and verified directly in **MySQL Workbench**.
+1. **Eureka Server (`8761`)**
+   ```bash
+   cd eureka-server
+   mvn spring-boot:run
