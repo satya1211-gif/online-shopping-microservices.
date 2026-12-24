@@ -13,6 +13,29 @@ An Online Shopping backend built with **Java 21**, **Spring Boot 4.2.1**, **Spri
 | **Order Service** | `order-service` | `8083` | `orderdb` | Manages customer orders |
 | **Payment Service** | `payment-service` | `8084` | `paymentdb` | Manages order payments and transactions |
 
+## Microservices Architecture Diagram
+
+```mermaid
+flowchart TB
+    Client["Client / Postman"] -->|HTTP :8080| Gateway["API Gateway (api-gateway :8080)"]
+    Gateway <-->|Service Discovery| Eureka["Eureka Server (eureka-server :8761)"]
+
+    Gateway -->|/api/products/**| Product["Product Service (:8081)"]
+    Gateway -->|/api/users/**| User["User Service (:8082)"]
+    Gateway -->|/api/orders/**| Order["Order Service (:8083)"]
+    Gateway -->|/api/payments/**| Payment["Payment Service (:8084)"]
+
+    Product -.->|Registers| Eureka
+    User -.->|Registers| Eureka
+    Order -.->|Registers| Eureka
+    Payment -.->|Registers| Eureka
+
+    Product --> ProductDB[("MySQL: productdb")]
+    User --> UserDB[("MySQL: userdb")]
+    Order --> OrderDB[("MySQL: orderdb")]
+    Payment --> PaymentDB[("MySQL: paymentdb")]
+```
+
 ## Tech Stack
 
 - **Language:** Java 21
